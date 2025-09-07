@@ -19,7 +19,7 @@ function SearchResults() {
   const facultyId = searchParams.get('facultyId');
   const day = searchParams.get('day');
 
-  const [results, setResults] = useState<any[]>([]);
+  const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -34,7 +34,6 @@ function SearchResults() {
       searchResults = searchByFacultyAndDay(facultyId, day);
     }
 
-    // Enrich results with related data
     const enrichedResults = searchResults.map(entry => {
       const branch = branches.find(b => b.id === entry.branchId);
       const faculty = faculties.find(f => f.id === entry.facultyId);
@@ -50,7 +49,6 @@ function SearchResults() {
       };
     });
 
-    // Sort by time
     enrichedResults.sort((a, b) => {
       const timeA = a.timeSlot ? a.timeSlot.startTime : '00:00';
       const timeB = b.timeSlot ? b.timeSlot.startTime : '00:00';
@@ -72,7 +70,7 @@ function SearchResults() {
     return 'Search Results';
   };
 
-  const getTypeLabel = (type: string) => {
+  const getTypeLabel = (type) => {
     switch (type) {
       case 'lecture': return 'Lecture';
       case 'lab': return 'Lab';
@@ -81,7 +79,7 @@ function SearchResults() {
     }
   };
 
-  const getTypeColor = (type: string) => {
+  const getTypeColor = (type) => {
     switch (type) {
       case 'lecture': return 'bg-blue-100 text-blue-800';
       case 'lab': return 'bg-green-100 text-green-800';

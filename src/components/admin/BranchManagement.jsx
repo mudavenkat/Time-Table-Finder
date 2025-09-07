@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { Plus, Edit, Trash2, Search, Building, Hash, GraduationCap } from 'lucide-react';
-import { useTimetable, Branch } from '../../contexts/TimetableContext';
+import { useTimetable } from '../../contexts/TimetableContext';
 
 function BranchManagement() {
   const { branches, addBranch, updateBranch, deleteBranch } = useTimetable();
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [editingBranch, setEditingBranch] = useState<Branch | null>(null);
+  const [editingBranch, setEditingBranch] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [formData, setFormData] = useState({
     name: '',
@@ -13,13 +13,12 @@ function BranchManagement() {
     semester: 1,
   });
 
-  // Filter branches based on search term
   const filteredBranches = branches.filter(branch =>
     branch.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
     branch.department.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     if (editingBranch) {
       updateBranch(editingBranch.id, formData);
@@ -35,7 +34,7 @@ function BranchManagement() {
     setIsModalOpen(false);
   };
 
-  const handleEdit = (branch: Branch) => {
+  const handleEdit = (branch) => {
     setEditingBranch(branch);
     setFormData({
       name: branch.name,
@@ -45,7 +44,7 @@ function BranchManagement() {
     setIsModalOpen(true);
   };
 
-  const handleDelete = (id: string) => {
+  const handleDelete = (id) => {
     if (window.confirm('Are you sure you want to delete this branch? This will also remove all related timetable entries.')) {
       deleteBranch(id);
     }

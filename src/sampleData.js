@@ -33,7 +33,6 @@ export const timeSlots = [
   { id: "2", startTime: "10:00", endTime: "11:00", duration: 60 }
 ];
 
-// Timetable (all branches, all days)
 export const timetable = [
   {
     branchId: 1,
@@ -277,7 +276,6 @@ export const timetable = [
   }
 ];
 
-// Flat timetable entries for demo (branch 1, faculty 1/2, subjects 1/2, timeslot 1/2, Monday/Tuesday)
 export const timetableEntries = [
   {
     id: "1",
@@ -327,6 +325,4 @@ export const timetableEntries = [
     timeSlotId: "2",
     day: "Monday",
     roomNumber: "B202",
-    type: "lecture"
-  }
-];
+  }]

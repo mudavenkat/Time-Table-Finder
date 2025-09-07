@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Plus, Edit, Trash2, Search, Calendar, Clock, MapPin, User, BookOpen, Building } from 'lucide-react';
-import { useTimetable, TimetableEntry } from '../../contexts/TimetableContext';
+import { useTimetable } from '../../contexts/TimetableContext';
 
 function TimetableManagement() {
   const {
@@ -15,7 +15,7 @@ function TimetableManagement() {
   } = useTimetable();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [editingEntry, setEditingEntry] = useState<TimetableEntry | null>(null);
+  const [editingEntry, setEditingEntry] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [filterDay, setFilterDay] = useState('');
   const [filterBranch, setFilterBranch] = useState('');
@@ -27,21 +27,20 @@ function TimetableManagement() {
     timeSlotId: '',
     day: 'Monday',
     roomNumber: '',
-    type: 'lecture' as 'lecture' | 'lab' | 'tutorial',
+    type: 'lecture',
   });
 
   const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
-  // Filter entries based on search and filters
   const filteredEntries = timetableEntries.filter(entry => {
     const branch = branches.find(b => b.id === entry.branchId);
     const faculty = faculties.find(f => f.id === entry.facultyId);
     const subject = subjects.find(s => s.id === entry.subjectId);
 
     const matchesSearch = !searchTerm || 
-      branch?.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      faculty?.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      subject?.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (branch && branch.name.toLowerCase().includes(searchTerm.toLowerCase())) ||
+      (faculty && faculty.name.toLowerCase().includes(searchTerm.toLowerCase())) ||
+      (subject && subject.name.toLowerCase().includes(searchTerm.toLowerCase())) ||
       entry.roomNumber.toLowerCase().includes(searchTerm.toLowerCase());
 
     const matchesDay = !filterDay || entry.day === filterDay;
@@ -50,7 +49,7 @@ function TimetableManagement() {
     return matchesSearch && matchesDay && matchesBranch;
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     if (editingEntry) {
       updateTimetableEntry(editingEntry.id, formData);
@@ -74,7 +73,7 @@ function TimetableManagement() {
     setIsModalOpen(false);
   };
 
-  const handleEdit = (entry: TimetableEntry) => {
+  const handleEdit = (entry) => {
     setEditingEntry(entry);
     setFormData({
       branchId: entry.branchId,
@@ -88,13 +87,13 @@ function TimetableManagement() {
     setIsModalOpen(true);
   };
 
-  const handleDelete = (id: string) => {
+  const handleDelete = (id) => {
     if (window.confirm('Are you sure you want to delete this timetable entry?')) {
       deleteTimetableEntry(id);
     }
   };
 
-  const getTypeColor = (type: string) => {
+  const getTypeColor = (type) => {
     switch (type) {
       case 'lecture': return 'bg-blue-100 text-blue-800';
       case 'lab': return 'bg-green-100 text-green-800';
@@ -103,7 +102,7 @@ function TimetableManagement() {
     }
   };
 
-  const getEntryDetails = (entry: TimetableEntry) => {
+  const getEntryDetails = (entry) => {
     const branch = branches.find(b => b.id === entry.branchId);
     const faculty = faculties.find(f => f.id === entry.facultyId);
     const subject = subjects.find(s => s.id === entry.subjectId);
@@ -358,7 +357,7 @@ function TimetableManagement() {
                   <label className="block text-sm font-medium text-gray-700 mb-2">Type</label>
                   <select
                     value={formData.type}
-                    onChange={(e) => setFormData(prev => ({ ...prev, type: e.target.value as 'lecture' | 'lab' | 'tutorial' }))}
+                    onChange={(e) => setFormData(prev => ({ ...prev, type: e.target.value }))}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                   >
                     <option value="lecture">Lecture</option>

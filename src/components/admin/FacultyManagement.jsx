@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { Plus, Edit, Trash2, Search, Mail, Phone, User, Building } from 'lucide-react';
-import { useTimetable, Faculty } from '../../contexts/TimetableContext';
+import { useTimetable } from '../../contexts/TimetableContext';
 
 function FacultyManagement() {
   const { faculties, addFaculty, updateFaculty, deleteFaculty } = useTimetable();
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [editingFaculty, setEditingFaculty] = useState<Faculty | null>(null);
+  const [editingFaculty, setEditingFaculty] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [formData, setFormData] = useState({
     name: '',
@@ -14,14 +14,13 @@ function FacultyManagement() {
     phone: '',
   });
 
-  // Filter faculties based on search term
   const filteredFaculties = faculties.filter(faculty =>
     faculty.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
     faculty.department.toLowerCase().includes(searchTerm.toLowerCase()) ||
     faculty.email.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     if (editingFaculty) {
       updateFaculty(editingFaculty.id, formData);
@@ -37,7 +36,7 @@ function FacultyManagement() {
     setIsModalOpen(false);
   };
 
-  const handleEdit = (faculty: Faculty) => {
+  const handleEdit = (faculty) => {
     setEditingFaculty(faculty);
     setFormData({
       name: faculty.name,
@@ -48,7 +47,7 @@ function FacultyManagement() {
     setIsModalOpen(true);
   };
 
-  const handleDelete = (id: string) => {
+  const handleDelete = (id) => {
     if (window.confirm('Are you sure you want to delete this faculty member? This will also remove all their timetable entries.')) {
       deleteFaculty(id);
     }

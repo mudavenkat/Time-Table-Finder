@@ -6,7 +6,7 @@ import { useTimetable } from '../contexts/TimetableContext';
 function HomePage() {
   const navigate = useNavigate();
   const { branches, faculties } = useTimetable();
-  const [searchType, setSearchType] = useState<'branch' | 'faculty'>('branch');
+  const [searchType, setSearchType] = useState('branch');
   const [selectedBranch, setSelectedBranch] = useState('');
   const [selectedFaculty, setSelectedFaculty] = useState('');
   const [selectedDay, setSelectedDay] = useState('');

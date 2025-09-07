@@ -1,15 +1,13 @@
 import React, { useState } from 'react';
-import { Users, BookOpen, Building, Calendar, Plus, Edit, Trash2, Search } from 'lucide-react';
+import { Users, BookOpen, Building, Calendar, Plus } from 'lucide-react';
 import { useTimetable } from '../contexts/TimetableContext';
 import FacultyManagement from './admin/FacultyManagement';
 import SubjectManagement from './admin/SubjectManagement';
 import BranchManagement from './admin/BranchManagement';
 import TimetableManagement from './admin/TimetableManagement';
 
-type TabType = 'overview' | 'faculties' | 'subjects' | 'branches' | 'timetable';
-
 function AdminDashboard() {
-  const [activeTab, setActiveTab] = useState<TabType>('overview');
+  const [activeTab, setActiveTab] = useState('overview');
   const { faculties, subjects, branches, timetableEntries } = useTimetable();
 
   const tabs = [
@@ -33,8 +31,6 @@ function AdminDashboard() {
         return (
           <div>
             <h2 className="text-2xl font-bold text-gray-900 mb-6">Dashboard Overview</h2>
-            
-            {/* Stats Grid */}
             <div className="grid gap-6 mb-8 md:grid-cols-2 lg:grid-cols-4">
               {stats.map((stat) => (
                 <div key={stat.name} className="bg-white rounded-xl p-6 shadow-lg border border-gray-100">
@@ -50,8 +46,6 @@ function AdminDashboard() {
                 </div>
               ))}
             </div>
-
-            {/* Recent Activity */}
             <div className="bg-white rounded-xl shadow-lg border border-gray-100">
               <div className="p-6">
                 <h3 className="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
@@ -105,19 +99,16 @@ function AdminDashboard() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Header */}
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Admin Dashboard</h1>
           <p className="text-gray-600">Manage your institution's timetable system</p>
         </div>
-
-        {/* Navigation Tabs */}
         <div className="bg-white/60 backdrop-blur-sm rounded-xl p-2 shadow-lg border border-gray-200 mb-8">
           <div className="flex space-x-2 overflow-x-auto">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id as TabType)}
+                onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center space-x-2 px-4 py-2 rounded-lg font-medium transition-all duration-200 whitespace-nowrap ${
                   activeTab === tab.id
                     ? 'bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-lg'
@@ -130,11 +121,7 @@ function AdminDashboard() {
             ))}
           </div>
         </div>
-
-        {/* Content */}
-        <div className="transition-all duration-300">
-          {renderContent()}
-        </div>
+        <div className="transition-all duration-300">{renderContent()}</div>
       </div>
     </div>
   );

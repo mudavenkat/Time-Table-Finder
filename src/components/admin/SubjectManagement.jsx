@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { Plus, Edit, Trash2, Search, BookOpen, Hash, Award } from 'lucide-react';
-import { useTimetable, Subject } from '../../contexts/TimetableContext';
+import { useTimetable } from '../../contexts/TimetableContext';
 
 function SubjectManagement() {
   const { subjects, addSubject, updateSubject, deleteSubject } = useTimetable();
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [editingSubject, setEditingSubject] = useState<Subject | null>(null);
+  const [editingSubject, setEditingSubject] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [formData, setFormData] = useState({
     name: '',
@@ -19,7 +19,7 @@ function SubjectManagement() {
     subject.code.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     if (editingSubject) {
       updateSubject(editingSubject.id, formData);
@@ -35,7 +35,7 @@ function SubjectManagement() {
     setIsModalOpen(false);
   };
 
-  const handleEdit = (subject: Subject) => {
+  const handleEdit = (subject) => {
     setEditingSubject(subject);
     setFormData({
       name: subject.name,
@@ -45,7 +45,7 @@ function SubjectManagement() {
     setIsModalOpen(true);
   };
 
-  const handleDelete = (id: string) => {
+  const handleDelete = (id) => {
     if (window.confirm('Are you sure you want to delete this subject? This will also remove all related timetable entries.')) {
       deleteSubject(id);
     }
